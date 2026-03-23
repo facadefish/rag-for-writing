@@ -1,0 +1,59 @@
+app_name: rag-for-writing
+app_env: development
+log_level: INFO
+
+postgres_host: localhost
+postgres_port: 5432
+postgres_db: ragwriting
+postgres_user: raguser
+postgres_password: ragpass
+
+redis_host: localhost
+redis_port: 6379
+
+qdrant_host: localhost
+qdrant_port: 6333
+
+jwt_secret: change_me_jwt_secret
+jwt_algorithm: HS256
+jwt_expire_minutes: 120
+
+fernet_key: change_me_fernet_key
+
+openai_api_key: ""
+openai_base_url: https://api.openai.com/v1
+openai_model_default: gpt-4o-mini
+openai_model_continuation: gpt-4o-mini
+openai_model_rewrite: gpt-4o-mini
+openai_model_outline: gpt-4o-mini
+openai_model_review: gpt-4o-mini
+
+deepseek_api_key: ""
+deepseek_base_url: https://api.deepseek.com/v1
+glm_api_key: ""
+glm_base_url: https://open.bigmodel.cn/api/paas/v4
+kimi_api_key: ""
+kimi_base_url: https://api.moonshot.cn/v1
+claude_api_key: ""
+claude_base_url: https://api.anthropic.com/v1
+
+model_provider_default: openai
+model_provider_continuation: openai
+model_provider_rewrite: openai
+model_provider_outline: openai
+model_provider_review: openai
+
+model_name_default: gpt-4o-mini
+model_name_continuation: gpt-4o-mini
+model_name_rewrite: gpt-4o-mini
+model_name_outline: gpt-4o-mini
+model_name_review: gpt-4o-mini
+
+model_request_timeout_seconds: 60
+model_max_retries: 2
+model_retry_backoff_seconds: 1.0
+
+gateway_port: 8000
+frontend_port: 5173
+
+config_user_file: config/user.override.yaml

@@ -1,0 +1,30 @@
+services:
+  gateway:
+    environment:
+      MODEL_PROVIDER_DEFAULT: ${MODEL_PROVIDER_DEFAULT:-openai}
+      MODEL_NAME_DEFAULT: ${MODEL_NAME_DEFAULT:-gpt-4o-mini}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      GLM_API_KEY: ${GLM_API_KEY:-}
+      KIMI_API_KEY: ${KIMI_API_KEY:-}
+      CLAUDE_API_KEY: ${CLAUDE_API_KEY:-}
+
+  writing-service:
+    environment:
+      MODEL_PROVIDER_DEFAULT: ${MODEL_PROVIDER_DEFAULT:-openai}
+      MODEL_NAME_DEFAULT: ${MODEL_NAME_DEFAULT:-gpt-4o-mini}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      GLM_API_KEY: ${GLM_API_KEY:-}
+      KIMI_API_KEY: ${KIMI_API_KEY:-}
+      CLAUDE_API_KEY: ${CLAUDE_API_KEY:-}
+
+  model-hub:
+    environment:
+      MODEL_PROVIDER_DEFAULT: ${MODEL_PROVIDER_DEFAULT:-openai}
+      MODEL_NAME_DEFAULT: ${MODEL_NAME_DEFAULT:-gpt-4o-mini}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      GLM_API_KEY: ${GLM_API_KEY:-}
+      KIMI_API_KEY: ${KIMI_API_KEY:-}
+      CLAUDE_API_KEY: ${CLAUDE_API_KEY:-}

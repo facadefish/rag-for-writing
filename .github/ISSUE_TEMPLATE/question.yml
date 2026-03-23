@@ -1,0 +1,22 @@
+name: Question
+description: Ask a usage or design question
+title: "[Question] "
+labels: ["type/question", "status/triage"]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Logs, code snippets, or specific uncertainty points.
+  - type: textarea
+    id: expectation
+    attributes:
+      label: Expected Help
+      description: What answer or guidance would unblock you?

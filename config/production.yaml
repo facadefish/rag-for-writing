@@ -1,0 +1,3 @@
+app_env: production
+log_level: WARNING
+jwt_expire_minutes: 60

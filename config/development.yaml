@@ -1,0 +1,5 @@
+app_env: development
+log_level: DEBUG
+postgres_host: postgres
+redis_host: redis
+qdrant_host: qdrant

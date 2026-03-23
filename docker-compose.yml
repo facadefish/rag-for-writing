@@ -1,0 +1,135 @@
+x-model-env: &model_env
+  MODEL_PROVIDER_DEFAULT: ${MODEL_PROVIDER_DEFAULT:-openai}
+  MODEL_PROVIDER_CONTINUATION: ${MODEL_PROVIDER_CONTINUATION:-openai}
+  MODEL_PROVIDER_REWRITE: ${MODEL_PROVIDER_REWRITE:-openai}
+  MODEL_PROVIDER_OUTLINE: ${MODEL_PROVIDER_OUTLINE:-openai}
+  MODEL_PROVIDER_REVIEW: ${MODEL_PROVIDER_REVIEW:-openai}
+  MODEL_NAME_DEFAULT: ${MODEL_NAME_DEFAULT:-gpt-4o-mini}
+  MODEL_NAME_CONTINUATION: ${MODEL_NAME_CONTINUATION:-gpt-4o-mini}
+  MODEL_NAME_REWRITE: ${MODEL_NAME_REWRITE:-gpt-4o-mini}
+  MODEL_NAME_OUTLINE: ${MODEL_NAME_OUTLINE:-gpt-4o-mini}
+  MODEL_NAME_REVIEW: ${MODEL_NAME_REVIEW:-gpt-4o-mini}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+  GLM_API_KEY: ${GLM_API_KEY:-}
+  KIMI_API_KEY: ${KIMI_API_KEY:-}
+  CLAUDE_API_KEY: ${CLAUDE_API_KEY:-}
+
+services:
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.1
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  gateway:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: uvicorn backend.gateway.main:app --host 0.0.0.0 --port 8000
+    env_file: .env
+    environment: *model_env
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+      - qdrant
+
+  user-service:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: uvicorn backend.user_service.main:app --host 0.0.0.0 --port 8011
+    env_file: .env
+    ports:
+      - "8011:8011"
+    depends_on:
+      - postgres
+
+  knowledge-service:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: uvicorn backend.knowledge_service.main:app --host 0.0.0.0 --port 8012
+    env_file: .env
+    ports:
+      - "8012:8012"
+    depends_on:
+      - postgres
+      - qdrant
+
+  writing-service:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: uvicorn backend.writing_service.main:app --host 0.0.0.0 --port 8013
+    env_file: .env
+    environment: *model_env
+    ports:
+      - "8013:8013"
+    depends_on:
+      - redis
+
+  review-service:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: uvicorn backend.review_service.main:app --host 0.0.0.0 --port 8014
+    env_file: .env
+    environment: *model_env
+    ports:
+      - "8014:8014"
+
+  model-hub:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: uvicorn backend.model_hub.main:app --host 0.0.0.0 --port 8015
+    env_file: .env
+    environment: *model_env
+    ports:
+      - "8015:8015"
+    depends_on:
+      - redis
+
+  collab-service:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: uvicorn backend.collab_service.main:app --host 0.0.0.0 --port 8016
+    env_file: .env
+    ports:
+      - "8016:8016"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    env_file: .env
+    ports:
+      - "5173:5173"
+    depends_on:
+      - gateway
+
+volumes:
+  postgres_data:
+  qdrant_data:

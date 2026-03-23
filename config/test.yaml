@@ -1,0 +1,3 @@
+app_env: test
+log_level: INFO
+jwt_expire_minutes: 30

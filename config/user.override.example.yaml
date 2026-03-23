@@ -1,0 +1,5 @@
+app_name: rag-for-writing-custom
+jwt_expire_minutes: 180
+gateway_port: 18000
+model_provider_default: deepseek
+model_name_default: deepseek-chat

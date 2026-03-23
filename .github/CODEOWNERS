@@ -1,0 +1,5 @@
+* @maintainers
+/backend/ @backend-maintainers
+/frontend/ @frontend-maintainers
+/docs/ @docs-maintainers
+/sdk/ @sdk-maintainers

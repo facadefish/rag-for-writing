@@ -1,0 +1,21 @@
+model_provider_default: openai
+model_provider_continuation: deepseek
+model_provider_rewrite: kimi
+model_provider_outline: glm
+model_provider_review: claude
+
+model_name_default: gpt-4o-mini
+model_name_continuation: deepseek-chat
+model_name_rewrite: moonshot-v1-8k
+model_name_outline: glm-4-flash
+model_name_review: claude-3-5-sonnet-20241022
+
+openai_base_url: https://api.openai.com/v1
+deepseek_base_url: https://api.deepseek.com/v1
+glm_base_url: https://open.bigmodel.cn/api/paas/v4
+kimi_base_url: https://api.moonshot.cn/v1
+claude_base_url: https://api.anthropic.com/v1
+
+model_request_timeout_seconds: 60
+model_max_retries: 2
+model_retry_backoff_seconds: 1.0
