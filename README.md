@@ -104,4 +104,4 @@ RagForWriting is an Agent-driven writing and review platform powered by knowledg
   - `k6 run tests/load/k6/model-routing-benchmark.js --summary-export=tests/load/k6/model-routing-summary.json`
 
 ## License
-This project is licensed under the Apache License 2.0. See `LICENSE`.
+This project is licensed under the MIT License. See `LICENSE`.

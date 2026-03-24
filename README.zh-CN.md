@@ -102,4 +102,4 @@ RagForWriting 是一个面向写作与审阅场景的 Agent 化平台，结合�
   - `k6 run tests/load/k6/model-routing-benchmark.js --summary-export=tests/load/k6/model-routing-summary.json`
 
 ## 开源许可证
-本项目采用 Apache License 2.0，详见 `LICENSE`。
+本项目采用 MIT License，详见 `LICENSE`。
