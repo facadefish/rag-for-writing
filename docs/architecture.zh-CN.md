@@ -33,6 +33,6 @@ RagForWriting 采用微服务架构，以 API 网关作为统一入口。
 
 ## 扩展原则
 - 保持服务边界清晰稳定。
-- 新模型提供方通过 `model_hub/services/providers` 扩展。
+- 新模型提供方通过 `model_hub/services/openai_compatible_client.py` 的统一配置扩展。
 - 新文档格式通过 `knowledge_service/services/importers` 扩展。
 - 外部接口变更优先保持向后兼容。

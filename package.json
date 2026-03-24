@@ -1,0 +1,11 @@
+{
+  "name": "rag-for-writing-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:check": "node scripts/dev.mjs --check",
+    "dev:prepare": "node scripts/dev.mjs --prepare-only"
+  }
+}

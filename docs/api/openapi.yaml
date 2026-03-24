@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: RagForWriting MVP API
+  title: RagForWriting OpenAI-Compatible API
   version: 0.1.0
 paths:
   /health:
@@ -9,3 +9,107 @@ paths:
       responses:
         "200":
           description: OK
+  /v1/chat/completions:
+    post:
+      summary: OpenAI Chat Completions
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OpenAI chat completion payload
+  /v1/responses:
+    post:
+      summary: OpenAI Responses Create
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OpenAI response payload
+  /v1/responses/{response_id}:
+    get:
+      summary: OpenAI Responses Retrieve
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: response_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OpenAI response payload
+    delete:
+      summary: OpenAI Responses Delete
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: response_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OpenAI response deleted payload
+  /v1/responses/{response_id}/cancel:
+    post:
+      summary: OpenAI Responses Cancel
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: response_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OpenAI response cancelled payload
+  /v1/responses/{response_id}/input_items:
+    get:
+      summary: OpenAI Responses Input Items
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: response_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OpenAI response input items list
+  /v1/models:
+    get:
+      summary: OpenAI Models List
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OpenAI model list payload
+  /v1/models/{model_id}:
+    get:
+      summary: OpenAI Models Retrieve
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: model_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OpenAI model payload
+  /api/v1/models/generate:
+    post:
+      summary: Legacy generate endpoint
+      responses:
+        "200":
+          description: Legacy generate response
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

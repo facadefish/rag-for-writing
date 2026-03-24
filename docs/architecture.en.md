@@ -33,6 +33,6 @@ RagForWriting follows a microservice-oriented architecture with an API gateway a
 
 ## Extension Principles
 - Keep service boundaries stable and explicit.
-- Add new model providers through `model_hub/services/providers`.
+- Add new model providers through unified config in `model_hub/services/openai_compatible_client.py`.
 - Add new document import formats through `knowledge_service/services/importers`.
 - Keep external contracts backward-compatible when possible.

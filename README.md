@@ -17,30 +17,38 @@ RagForWriting is an Agent-driven writing and review platform powered by knowledg
 - Infra: Docker Compose, PostgreSQL, Redis, Qdrant
 
 ## Quick Start
-1. Copy environment variables:
-   - `cp .env.example .env`
-2. Start all services:
-   - `docker compose up --build`
-3. Run health check:
-   - `curl http://localhost:8000/health`
+1. Run one-command startup:
+   - `npm run dev`
+   - `yarn dev`
+   - `pnpm dev`
+2. Open demo page:
+   - `http://localhost:5173`
+3. Verify gateway health:
+   - `http://localhost:8000/health`
 
-## Model Adapter Framework
-- Unified call path: `select_model_route(task_type) -> generate_by_route(route, task_type, prompt)`
-- Unified request format: OpenAI-style chat prompt input to adapters
-- Adapter modules:
-  - `backend/model_hub/services/providers/openai_adapter.py`
-  - `backend/model_hub/services/providers/deepseek_adapter.py`
-  - `backend/model_hub/services/providers/glm_adapter.py`
-  - `backend/model_hub/services/providers/kimi_adapter.py`
-  - `backend/model_hub/services/providers/claude_adapter.py`
-- Configuration template:
-  - `config/model.providers.example.yaml`
-- User override example:
-  - `config/user.override.example.yaml`
+Notes:
+- Missing `.env` and `config/user.override.yaml` are auto-generated on first run
+- Missing frontend dependencies are installed automatically
+- Full checklist and troubleshooting guide: `docs/quick-start.zh-CN.md`
+
+## OpenAI-Compatible Model Access
+- Unified entry for upstream calls:
+  - `backend/model_hub/services/openai_compatible_client.py`
+- OpenAI-compatible endpoints in model hub:
+  - `POST /v1/chat/completions`
+  - `POST /v1/responses`
+  - `GET /v1/responses/{response_id}`
+  - `POST /v1/responses/{response_id}/cancel`
+  - `DELETE /v1/responses/{response_id}`
+  - `GET /v1/responses/{response_id}/input_items`
+  - `GET /v1/models`
+  - `GET /v1/models/{model_id}`
+- Compatibility specification:
+  - `docs/api/openai-compatibility-spec.zh-CN.md`
 
 ## Model Switching
-1. Copy provider template:
-   - `cp config/model.providers.example.yaml config/user.override.yaml`
+1. Copy override template:
+   - `cp config/user.override.example.yaml config/user.override.yaml`
 2. Fill API keys in `.env`:
    - `OPENAI_API_KEY`, `DEEPSEEK_API_KEY`, `GLM_API_KEY`, `KIMI_API_KEY`, `CLAUDE_API_KEY`
 3. Change provider/model mapping:
@@ -81,11 +89,14 @@ RagForWriting is an Agent-driven writing and review platform powered by knowledg
 - `examples/`: quickstart and usage examples
 
 ## Documentation
+- 5-minute quick start (ZH): `docs/quick-start.zh-CN.md`
+- Project structure guide: `docs/delivery/project-structure.md`
 - Architecture (EN): `docs/architecture.en.md`
 - 架构说明 (ZH): `docs/architecture.zh-CN.md`
 - Routing Comparison & Migration: `docs/architecture/model-routing-comparison-and-migration.md`
 - Adapter Guide: `docs/model-adapter-guide.md`
 - Model Routing API: `docs/api/model-routing-api.md`
+- OpenAI Compatibility Spec (ZH): `docs/api/openai-compatibility-spec.zh-CN.md`
 - Contributing: `CONTRIBUTING.md`
 - Code of Conduct: `CODE_OF_CONDUCT.md`
 - Security Policy: `SECURITY.md`
@@ -97,8 +108,9 @@ RagForWriting is an Agent-driven writing and review platform powered by knowledg
 - Frontend build: `cd frontend && npm run build`
 - Routing layer coverage gate:
   - `python -m pytest tests/unit tests/integration --cov=backend.model_hub.routing --cov-report=term --cov-fail-under=80`
-- Adapter-focused tests:
+- OpenAI compatibility tests:
   - `python -m pytest tests/unit/test_model_adapters.py -q`
+  - `python -m pytest tests/integration/test_openai_compat_endpoints.py -q`
   - `python -m pytest tests/integration/test_model_generate_endpoint.py -q`
 - k6 benchmark:
   - `k6 run tests/load/k6/model-routing-benchmark.js --summary-export=tests/load/k6/model-routing-summary.json`

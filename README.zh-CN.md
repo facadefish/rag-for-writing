@@ -17,28 +17,38 @@ RagForWriting 是一个面向写作与审阅场景的 Agent 化平台，结合�
 - 基础设施：Docker Compose、PostgreSQL、Redis、Qdrant
 
 ## 快速开始
-1. 复制环境变量文件：
-   - `cp .env.example .env`
-2. 启动服务：
-   - `docker compose up --build`
-3. 执行健康检查：
-   - `curl http://localhost:8000/health`
+1. 执行一键启动（任选其一）：
+   - `npm run dev`
+   - `yarn dev`
+   - `pnpm dev`
+2. 打开演示页面：
+   - `http://localhost:5173`
+3. 验证网关状态：
+   - `http://localhost:8000/health`
 
-## 大模型适配框架
-- 统一调用链路：`select_model_route(task_type) -> generate_by_route(route, task_type, prompt)`
-- 统一输入格式：OpenAI 风格对话请求格式
-- 已内置独立适配器模块：
-  - `backend/model_hub/services/providers/openai_adapter.py`
-  - `backend/model_hub/services/providers/deepseek_adapter.py`
-  - `backend/model_hub/services/providers/glm_adapter.py`
-  - `backend/model_hub/services/providers/kimi_adapter.py`
-  - `backend/model_hub/services/providers/claude_adapter.py`
-- 配置模板：
-  - `config/model.providers.example.yaml`
+说明：
+- 首次执行会自动生成 `.env` 和 `config/user.override.yaml`（若缺失）
+- 会自动安装前端缺失依赖并拉起最小后端服务
+- 详细清单与排障见 `docs/quick-start.zh-CN.md`
+
+## OpenAI 兼容模型接入
+- 上游统一调用入口：
+  - `backend/model_hub/services/openai_compatible_client.py`
+- model-hub 对外 OpenAI 兼容端点：
+  - `POST /v1/chat/completions`
+  - `POST /v1/responses`
+  - `GET /v1/responses/{response_id}`
+  - `POST /v1/responses/{response_id}/cancel`
+  - `DELETE /v1/responses/{response_id}`
+  - `GET /v1/responses/{response_id}/input_items`
+  - `GET /v1/models`
+  - `GET /v1/models/{model_id}`
+- 规范文档：
+  - `docs/api/openai-compatibility-spec.zh-CN.md`
 
 ## 模型切换步骤
-1. 复制模型配置模板：
-   - `cp config/model.providers.example.yaml config/user.override.yaml`
+1. 复制用户覆盖模板：
+   - `cp config/user.override.example.yaml config/user.override.yaml`
 2. 在 `.env` 填写所需厂商密钥：
    - `OPENAI_API_KEY`、`DEEPSEEK_API_KEY`、`GLM_API_KEY`、`KIMI_API_KEY`、`CLAUDE_API_KEY`
 3. 修改路由映射：
@@ -79,11 +89,14 @@ RagForWriting 是一个面向写作与审阅场景的 Agent 化平台，结合�
 - `examples/`：示例代码与演示脚本
 
 ## 文档索引
+- 5 分钟快速开始：`docs/quick-start.zh-CN.md`
+- 项目结构说明：`docs/delivery/project-structure.md`
 - 架构说明（中文）：`docs/architecture.zh-CN.md`
 - Architecture (English): `docs/architecture.en.md`
 - 路由架构对比与迁移方案：`docs/architecture/model-routing-comparison-and-migration.md`
 - 模型接入指南：`docs/model-adapter-guide.md`
 - 模型路由 API 文档：`docs/api/model-routing-api.md`
+- OpenAI 兼容接入规范：`docs/api/openai-compatibility-spec.zh-CN.md`
 - 贡献指南：`CONTRIBUTING.md`
 - 社区行为准则：`CODE_OF_CONDUCT.md`
 - 安全策略：`SECURITY.md`
@@ -95,8 +108,9 @@ RagForWriting 是一个面向写作与审阅场景的 Agent 化平台，结合�
 - 前端构建：`cd frontend && npm run build`
 - 路由层覆盖率门禁：
   - `python -m pytest tests/unit tests/integration --cov=backend.model_hub.routing --cov-report=term --cov-fail-under=80`
-- 适配器专项测试：
+- OpenAI兼容专项测试：
   - `python -m pytest tests/unit/test_model_adapters.py -q`
+  - `python -m pytest tests/integration/test_openai_compat_endpoints.py -q`
   - `python -m pytest tests/integration/test_model_generate_endpoint.py -q`
 - k6 压测：
   - `k6 run tests/load/k6/model-routing-benchmark.js --summary-export=tests/load/k6/model-routing-summary.json`
