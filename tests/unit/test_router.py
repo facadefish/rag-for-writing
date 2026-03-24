@@ -2,7 +2,10 @@ from backend.common.config import get_settings
 from backend.model_hub.services.router import select_model, select_model_route
 
 
-def test_select_model_default() -> None:
+def test_select_model_default(monkeypatch) -> None:
+    monkeypatch.setenv("MODEL_PROVIDER_DEFAULT", "openai")
+    monkeypatch.setenv("OPENAI_MODEL_DEFAULT", "gpt-4o-mini")
+    get_settings.cache_clear()
     assert select_model("unknown") == "gpt-4o-mini"
 
 

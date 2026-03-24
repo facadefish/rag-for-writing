@@ -83,7 +83,9 @@ RagForWriting is an Agent-driven writing and review platform powered by knowledg
 ## Documentation
 - Architecture (EN): `docs/architecture.en.md`
 - 架构说明 (ZH): `docs/architecture.zh-CN.md`
+- Routing Comparison & Migration: `docs/architecture/model-routing-comparison-and-migration.md`
 - Adapter Guide: `docs/model-adapter-guide.md`
+- Model Routing API: `docs/api/model-routing-api.md`
 - Contributing: `CONTRIBUTING.md`
 - Code of Conduct: `CODE_OF_CONDUCT.md`
 - Security Policy: `SECURITY.md`
@@ -93,9 +95,13 @@ RagForWriting is an Agent-driven writing and review platform powered by knowledg
 ## Development
 - Backend tests: `python -m pytest -q`
 - Frontend build: `cd frontend && npm run build`
+- Routing layer coverage gate:
+  - `python -m pytest tests/unit tests/integration --cov=backend.model_hub.routing --cov-report=term --cov-fail-under=80`
 - Adapter-focused tests:
   - `python -m pytest tests/unit/test_model_adapters.py -q`
   - `python -m pytest tests/integration/test_model_generate_endpoint.py -q`
+- k6 benchmark:
+  - `k6 run tests/load/k6/model-routing-benchmark.js --summary-export=tests/load/k6/model-routing-summary.json`
 
 ## License
 This project is licensed under the Apache License 2.0. See `LICENSE`.

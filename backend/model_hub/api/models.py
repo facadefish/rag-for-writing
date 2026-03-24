@@ -7,41 +7,16 @@
 from fastapi import APIRouter
 
 from backend.model_hub.models import GenerateRequest, GenerateResponse
-from backend.model_hub.services.cache import cache
-from backend.model_hub.services.inference import generate_by_route
-from backend.model_hub.services.quality_eval import score_output
-from backend.model_hub.services.router import select_model_route
-from backend.model_hub.services.usage_metering import usage_meter
+from backend.model_hub.routing.controller.model_routing_controller import model_routing_controller
 
 router = APIRouter(prefix="/models", tags=["models"])
 
 
 @router.post("/generate", response_model=GenerateResponse)
 def generate_text(payload: GenerateRequest) -> GenerateResponse:
-    route = select_model_route(payload.task_type)
-    prompt = f"{payload.prompt}\n\n上下文:\n{payload.context}"
-    key = cache.make_key(payload.task_type, f"{route.provider}:{route.model}|{payload.prompt}", payload.context)
-    cached = cache.get(key)
-    if cached is not None:
-        return GenerateResponse(
-            provider=route.provider,
-            model=route.model,
-            content=cached,
-            cached=True,
-            quality_score=score_output(cached),
-        )
-    content = generate_by_route(route, payload.task_type, prompt)
-    cache.set(key, content)
-    usage_meter.record(f"{route.provider}:{route.model}", content)
-    return GenerateResponse(
-        provider=route.provider,
-        model=route.model,
-        content=content,
-        cached=False,
-        quality_score=score_output(content),
-    )
+    return model_routing_controller.generate(payload)
 
 
 @router.get("/usage")
 def usage() -> list[dict[str, str | int]]:
-    return [{"model": metric.model, "calls": metric.calls, "tokens": metric.tokens} for metric in usage_meter.snapshot()]
+    return model_routing_controller.usage()

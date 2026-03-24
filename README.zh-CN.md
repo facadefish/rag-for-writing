@@ -81,7 +81,9 @@ RagForWriting 是一个面向写作与审阅场景的 Agent 化平台，结合�
 ## 文档索引
 - 架构说明（中文）：`docs/architecture.zh-CN.md`
 - Architecture (English): `docs/architecture.en.md`
+- 路由架构对比与迁移方案：`docs/architecture/model-routing-comparison-and-migration.md`
 - 模型接入指南：`docs/model-adapter-guide.md`
+- 模型路由 API 文档：`docs/api/model-routing-api.md`
 - 贡献指南：`CONTRIBUTING.md`
 - 社区行为准则：`CODE_OF_CONDUCT.md`
 - 安全策略：`SECURITY.md`
@@ -91,9 +93,13 @@ RagForWriting 是一个面向写作与审阅场景的 Agent 化平台，结合�
 ## 开发与验证
 - 后端测试：`python -m pytest -q`
 - 前端构建：`cd frontend && npm run build`
+- 路由层覆盖率门禁：
+  - `python -m pytest tests/unit tests/integration --cov=backend.model_hub.routing --cov-report=term --cov-fail-under=80`
 - 适配器专项测试：
   - `python -m pytest tests/unit/test_model_adapters.py -q`
   - `python -m pytest tests/integration/test_model_generate_endpoint.py -q`
+- k6 压测：
+  - `k6 run tests/load/k6/model-routing-benchmark.js --summary-export=tests/load/k6/model-routing-summary.json`
 
 ## 开源许可证
 本项目采用 Apache License 2.0，详见 `LICENSE`。
