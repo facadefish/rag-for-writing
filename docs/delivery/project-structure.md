@@ -28,7 +28,7 @@ backend/
 ├─ knowledge_service/               知识库管理与检索
 ├─ writing_service/                 写作生成能力
 ├─ review_service/                  评审与增强能力
-├─ model_hub/                       模型路由与适配器
+├─ model_hub/                       模型路由与OpenAI兼容接入
 ├─ collab_service/                  协作与实时连接
 └─ db/                              数据库迁移与结构文档
 ```

@@ -104,10 +104,10 @@ paths:
           description: OpenAI model payload
   /api/v1/models/generate:
     post:
-      summary: Legacy generate endpoint
+      summary: Compatibility generate endpoint
       responses:
         "200":
-          description: Legacy generate response
+          description: Compatibility generate response
 components:
   securitySchemes:
     bearerAuth:

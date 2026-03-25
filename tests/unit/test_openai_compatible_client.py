@@ -1,5 +1,6 @@
-import httpx
 import asyncio
+
+import httpx
 import pytest
 
 from backend.common.config import get_settings

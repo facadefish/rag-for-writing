@@ -72,7 +72,7 @@ Notes:
 ## Permission and Pricing Notes
 - Pricing changes over time and by region/account tier.
 - Validate the latest unit price in each vendor console before production rollout.
-- For OSS demo mode, adapters return mock outputs if API key is not configured.
+- For OSS demo mode, the unified OpenAI-compatible client returns mock outputs if API key is not configured.
 
 ## Docker One-Command Experience
 - `docker-compose.yml` includes optional model env variables and provider defaults.
@@ -94,7 +94,7 @@ Notes:
 - Architecture (EN): `docs/architecture.en.md`
 - 架构说明 (ZH): `docs/architecture.zh-CN.md`
 - Routing Comparison & Migration: `docs/architecture/model-routing-comparison-and-migration.md`
-- Adapter Guide: `docs/model-adapter-guide.md`
+- Model Access Guide: `docs/model-adapter-guide.md`
 - Model Routing API: `docs/api/model-routing-api.md`
 - OpenAI Compatibility Spec (ZH): `docs/api/openai-compatibility-spec.zh-CN.md`
 - Contributing: `CONTRIBUTING.md`
@@ -109,7 +109,7 @@ Notes:
 - Routing layer coverage gate:
   - `python -m pytest tests/unit tests/integration --cov=backend.model_hub.routing --cov-report=term --cov-fail-under=80`
 - OpenAI compatibility tests:
-  - `python -m pytest tests/unit/test_model_adapters.py -q`
+  - `python -m pytest tests/unit/test_openai_compatible_client.py -q`
   - `python -m pytest tests/integration/test_openai_compat_endpoints.py -q`
   - `python -m pytest tests/integration/test_model_generate_endpoint.py -q`
 - k6 benchmark:

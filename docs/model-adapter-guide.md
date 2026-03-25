@@ -30,5 +30,5 @@
 1. 必须提供 OpenAI 兼容接口能力。
 2. 不新增单厂商适配器、转换层或代理模块。
 3. 仅在 `openai_compatible_client.py` 扩展提供方 `base_url/api_key` 映射与规则。
-4. 在 `tests/integration/test_openai_compat_endpoints.py` 与 `tests/unit/test_model_adapters.py` 补充兼容性测试。
+4. 在 `tests/integration/test_openai_compat_endpoints.py` 与 `tests/unit/test_openai_compatible_client.py` 补充兼容性测试。
 5. 保持旧业务入口兼容，但内部统一走 OpenAI 兼容客户端。

@@ -9,7 +9,7 @@
 ### 可扩展性差异
 - OpenClaw：强调 `primary + fallbacks + auth profile rotation`，支持会话级模型切换与 profile 轮转。
 - RagForWriting（迁移前）：仅支持 `task_type -> provider/model` 映射，缺少多模型回退链与 profile 轮转。
-- RagForWriting（迁移后）：引入 `controller -> service -> repository -> model` 分层，路由策略与调用执行分离，适配器仍可插拔扩展。
+- RagForWriting（迁移后）：引入 `controller -> service -> repository -> model` 分层，路由策略与调用执行分离，并统一收敛到 OpenAI 兼容客户端。
 
 ### 可维护性差异
 - OpenClaw：配置/运行策略集中到配置中心和命令体系，支持热更新与诊断命令。

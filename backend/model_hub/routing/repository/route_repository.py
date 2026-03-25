@@ -19,13 +19,13 @@ class RouteRepository:
         provider = provider_map.get(task_type, settings.model_provider_default)
         model = model_map.get(task_type, settings.model_name_default)
         if provider == "openai":
-            legacy_model_map = {
+            openai_model_map = {
                 "continuation": settings.openai_model_continuation,
                 "rewrite": settings.openai_model_rewrite,
                 "outline": settings.openai_model_outline,
                 "review": settings.openai_model_review,
             }
-            model = legacy_model_map.get(task_type, settings.openai_model_default)
+            model = openai_model_map.get(task_type, settings.openai_model_default)
         return RouteDecision(provider=provider, model=model, task_type=task_type)
 
 

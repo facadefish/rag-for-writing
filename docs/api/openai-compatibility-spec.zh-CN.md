@@ -53,7 +53,7 @@
 
 - 统一使用单一 OpenAI 兼容客户端 `backend/model_hub/services/openai_compatible_client.py`
 - 禁止为单厂商新增专属适配器、请求转换层或代理模块
-- 旧业务入口 `/api/v1/models/generate` 保留向后兼容，但内部调用同一兼容客户端
+- 兼容业务入口 `/api/v1/models/generate` 仅作为协议桥接，内部调用同一兼容客户端
 
 ## 模型切换规则
 
@@ -65,9 +65,9 @@
 
 - 集成测试覆盖上述全部 `/v1/*` 端点与认证行为
 - 覆盖流式与非流式输出行为
-- 覆盖错误归一化行为与旧入口兼容行为
+- 覆盖错误归一化行为与兼容入口桥接行为
 
 测试文件：
 - `tests/integration/test_openai_compat_endpoints.py`
 - `tests/integration/test_model_generate_endpoint.py`
-- `tests/unit/test_model_adapters.py`
+- `tests/unit/test_openai_compatible_client.py`

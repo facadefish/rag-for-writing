@@ -109,7 +109,7 @@ RagForWriting 是一个面向写作与审阅场景的 Agent 化平台，结合�
 - 路由层覆盖率门禁：
   - `python -m pytest tests/unit tests/integration --cov=backend.model_hub.routing --cov-report=term --cov-fail-under=80`
 - OpenAI兼容专项测试：
-  - `python -m pytest tests/unit/test_model_adapters.py -q`
+  - `python -m pytest tests/unit/test_openai_compatible_client.py -q`
   - `python -m pytest tests/integration/test_openai_compat_endpoints.py -q`
   - `python -m pytest tests/integration/test_model_generate_endpoint.py -q`
 - k6 压测：
