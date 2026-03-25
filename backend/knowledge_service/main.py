@@ -11,7 +11,7 @@ from backend.knowledge_service.api.documents import router as document_router
 from backend.knowledge_service.api.knowledge_bases import router as kb_router
 from backend.knowledge_service.api.search import router as search_router
 
-app = FastAPI(title="knowledge-service", version="0.1.0")
+app = FastAPI(title="knowledge-service", version="1.0.0")
 app.include_router(kb_router, prefix="/api/v1")
 app.include_router(document_router, prefix="/api/v1")
 app.include_router(search_router, prefix="/api/v1")

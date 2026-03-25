@@ -9,7 +9,7 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from backend.common.schemas.base import HealthResponse
 from backend.collab_service.ws import manager
 
-app = FastAPI(title="collab-service", version="0.1.0")
+app = FastAPI(title="collab-service", version="1.0.0")
 
 
 @app.get("/health", response_model=HealthResponse)

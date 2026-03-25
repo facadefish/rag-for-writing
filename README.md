@@ -97,6 +97,7 @@ Notes:
 - Model Access Guide: `docs/model-adapter-guide.md`
 - Model Routing API: `docs/api/model-routing-api.md`
 - OpenAI Compatibility Spec (ZH): `docs/api/openai-compatibility-spec.zh-CN.md`
+- v1.0.0 Release Note (ZH): `docs/release/release-note-v1.0.0.zh-CN.md`
 - Contributing: `CONTRIBUTING.md`
 - Code of Conduct: `CODE_OF_CONDUCT.md`
 - Security Policy: `SECURITY.md`

@@ -10,7 +10,7 @@ from backend.common.schemas.base import HealthResponse
 from backend.model_hub.api.models import router as models_router
 from backend.model_hub.api.openai_compat import router as openai_compat_router
 
-app = FastAPI(title="model-hub", version="0.1.0")
+app = FastAPI(title="model-hub", version="1.0.0")
 app.include_router(models_router, prefix="/api/v1")
 app.include_router(openai_compat_router)
 

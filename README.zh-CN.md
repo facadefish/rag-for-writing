@@ -97,6 +97,7 @@ RagForWriting 是一个面向写作与审阅场景的 Agent 化平台，结合�
 - 模型接入指南：`docs/model-adapter-guide.md`
 - 模型路由 API 文档：`docs/api/model-routing-api.md`
 - OpenAI 兼容接入规范：`docs/api/openai-compatibility-spec.zh-CN.md`
+- v1.0.0 发布说明：`docs/release/release-note-v1.0.0.zh-CN.md`
 - 贡献指南：`CONTRIBUTING.md`
 - 社区行为准则：`CODE_OF_CONDUCT.md`
 - 安全策略：`SECURITY.md`

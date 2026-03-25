@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from backend.common.schemas.base import HealthResponse
 from backend.writing_service.api.writing import router as writing_router
 
-app = FastAPI(title="writing-service", version="0.1.0")
+app = FastAPI(title="writing-service", version="1.0.0")
 app.include_router(writing_router, prefix="/api/v1")
 
 

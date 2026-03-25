@@ -11,7 +11,7 @@ from backend.user_service.api.auth import router as auth_router
 from backend.user_service.api.roles import router as roles_router
 from backend.user_service.api.users import router as users_router
 
-app = FastAPI(title="user-service", version="0.1.0")
+app = FastAPI(title="user-service", version="1.0.0")
 app.include_router(auth_router, prefix="/api/v1")
 app.include_router(users_router, prefix="/api/v1")
 app.include_router(roles_router, prefix="/api/v1")

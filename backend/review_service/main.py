@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from backend.common.schemas.base import HealthResponse
 from backend.review_service.api.review import router as review_router
 
-app = FastAPI(title="review-service", version="0.1.0")
+app = FastAPI(title="review-service", version="1.0.0")
 app.include_router(review_router, prefix="/api/v1")
 
 

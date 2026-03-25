@@ -8,7 +8,7 @@ from fastapi import FastAPI
 
 from backend.common.schemas.base import HealthResponse
 
-app = FastAPI(title="rag-writing-gateway", version="0.1.0")
+app = FastAPI(title="rag-writing-gateway", version="1.0.0")
 
 SERVICE_ROUTES = {
     "user": "http://user-service:8011",
