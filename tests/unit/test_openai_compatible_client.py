@@ -85,6 +85,7 @@ def test_resolve_target_rejects_unknown_provider() -> None:
 
 def test_request_json_normalizes_upstream_error(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("APP_ENV", "production")
+    monkeypatch.setenv("OPENAI_API_KEY", "token")
     get_settings.cache_clear()
 
     class FakeResponse:
