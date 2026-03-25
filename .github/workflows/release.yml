@@ -20,7 +20,12 @@ jobs:
         run: |
           echo "## Highlights" > RELEASE_NOTES.md
           echo "" >> RELEASE_NOTES.md
-          git log --pretty=format:"- %s" $(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || echo HEAD~20)..HEAD >> RELEASE_NOTES.md
+          PREV_TAG=$(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || true)
+          if [ -n "$PREV_TAG" ]; then
+            git log --pretty=format:"- %s" "${PREV_TAG}..HEAD" >> RELEASE_NOTES.md
+          else
+            git log -n 20 --pretty=format:"- %s" HEAD >> RELEASE_NOTES.md
+          fi
           echo "" >> RELEASE_NOTES.md
           echo "## Compatibility" >> RELEASE_NOTES.md
           echo "- See CHANGELOG.md for migration and breaking changes." >> RELEASE_NOTES.md
