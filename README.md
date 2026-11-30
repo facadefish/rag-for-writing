@@ -1,120 +1,197 @@
-# RagForWriting
+<h1 align="center">RagForWriting</h1>
 
-RagForWriting is an Agent-driven writing and review platform powered by knowledge retrieval and model routing.
+<p align="center"><strong>An agent-driven writing and review platform built on knowledge retrieval and model routing.</strong><br/>
+Write with your own knowledge base, review with rules plus models, and switch model providers without touching business code.</p>
 
-[中文文档](./README.zh-CN.md)
+<p align="center">
+  <a href="README.zh-CN.md">中文</a> ·
+  <a href="docs/quick-start.zh-CN.md">Quick-start checklist</a> ·
+  <a href="docs/architecture.en.md">Architecture</a> ·
+  <a href="#faq">FAQ</a>
+</p>
 
-## Highlights
-- Microservice backend built on FastAPI
-- React + Vite frontend for writing, review, and knowledge workflows
-- Knowledge base ingestion, chunking, retrieval, and versioning
-- Model hub for routing, caching, and usage metering
-- Collaboration-ready service layer and API gateway
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2f6f4e?style=flat-square"></a>
+  <a href="#quickstart"><img alt="Python" src="https://img.shields.io/badge/backend-Python%20%C2%B7%20FastAPI-3776ab?style=flat-square"></a>
+  <a href="#quickstart"><img alt="Frontend" src="https://img.shields.io/badge/frontend-React%20%2B%20Vite-61dafb?style=flat-square"></a>
+  <a href="#quickstart"><img alt="Docker" src="https://img.shields.io/badge/runs%20with-Docker%20Compose-2496ed?style=flat-square"></a>
+  <a href="#api"><img alt="OpenAI compatible" src="https://img.shields.io/badge/API-OpenAI--compatible-10a37f?style=flat-square"></a>
+  <a href="https://github.com/facadefish/rag-for-writing/releases/tag/v1.0.0"><img alt="Version" src="https://img.shields.io/badge/version-1.0.0-2f6f4e?style=flat-square"></a>
+</p>
 
-## Tech Stack
-- Backend: Python, FastAPI, Pydantic
-- Frontend: React, TypeScript, Vite
-- Infra: Docker Compose, PostgreSQL, Redis, Qdrant
+![Architecture](docs/images/architecture.svg)
 
-## Quick Start
-1. Run one-command startup:
-   - `npm run dev`
-   - `yarn dev`
-   - `pnpm dev`
-2. Open demo page:
-   - `http://localhost:5173`
-3. Verify gateway health:
-   - `http://localhost:8000/health`
+<a id="toc"></a>
+## Contents
 
-Notes:
-- Missing `.env` and `config/user.override.yaml` are auto-generated on first run
-- Missing frontend dependencies are installed automatically
-- Full checklist and troubleshooting guide: `docs/quick-start.zh-CN.md`
+| Understand it | Run it | Go deeper |
+|---|---|---|
+| [Why RagForWriting](#why) | [Quick start](#quickstart) | [Model routing](#models) |
+| [Core capabilities](#features) | [Architecture](#architecture) | [API surface](#api) |
+| [FAQ](#faq) | [Project layout](#structure) | [Docs](#docs) |
 
-## OpenAI-Compatible Model Access
-- Unified entry for upstream calls:
-  - `backend/model_hub/services/openai_compatible_client.py`
-- OpenAI-compatible endpoints in model hub:
-  - `POST /v1/chat/completions`
-  - `POST /v1/responses`
-  - `GET /v1/responses/{response_id}`
-  - `POST /v1/responses/{response_id}/cancel`
-  - `DELETE /v1/responses/{response_id}`
-  - `GET /v1/responses/{response_id}/input_items`
-  - `GET /v1/models`
-  - `GET /v1/models/{model_id}`
-- Compatibility specification:
-  - `docs/api/openai-compatibility-spec.zh-CN.md`
+<a id="why"></a>
+## Why RagForWriting
 
-## Model Switching
-1. Copy override template:
-   - `cp config/user.override.example.yaml config/user.override.yaml`
-2. Fill API keys in `.env`:
-   - `OPENAI_API_KEY`, `DEEPSEEK_API_KEY`, `GLM_API_KEY`, `KIMI_API_KEY`, `CLAUDE_API_KEY`
-3. Change provider/model mapping:
-   - `MODEL_PROVIDER_DEFAULT`, `MODEL_NAME_DEFAULT`
-   - `MODEL_PROVIDER_CONTINUATION`, `MODEL_NAME_CONTINUATION`
-   - `MODEL_PROVIDER_REWRITE`, `MODEL_NAME_REWRITE`
-   - `MODEL_PROVIDER_OUTLINE`, `MODEL_NAME_OUTLINE`
-   - `MODEL_PROVIDER_REVIEW`, `MODEL_NAME_REVIEW`
-4. Restart services:
-   - `docker compose up --build -d`
+Writing tools that only generate text are easy to install and hard to trust: they do not know your sources, cannot show why a paragraph passed review, and lock you to one model vendor.
 
-## Verified Model Matrix
-| Vendor | Verified Model | API Version / Endpoint | Required Permission | Cost Notes |
-| --- | --- | --- | --- | --- |
-| OpenAI | gpt-4o-mini | `/v1/chat/completions` | API key with model access | Token-based billing, pay-as-you-go |
-| DeepSeek | deepseek-chat | `/v1/chat/completions` | API key with chat model scope | Token-based billing by input/output |
-| GLM | glm-4-flash | `/api/paas/v4/chat/completions` | API key in BigModel console | Token-based billing by model tier |
-| Kimi | moonshot-v1-8k | `/v1/chat/completions` | API key with Moonshot account quota | Token-based billing by context window |
-| Claude | claude-3-5-sonnet-20241022 | `/v1/messages` | Anthropic API key and enabled model permission | Token-based billing by input/output |
+RagForWriting is built the other way around:
 
-## Permission and Pricing Notes
-- Pricing changes over time and by region/account tier.
-- Validate the latest unit price in each vendor console before production rollout.
-- For OSS demo mode, the unified OpenAI-compatible client returns mock outputs if API key is not configured.
+- **Knowledge first** — ingest documents, chunk and version them, retrieve evidence before writing
+- **Review in the loop** — rule-based checks plus model-assisted review, with results kept alongside the draft
+- **Models are swappable** — every task (rewrite, outline, review, continuation) maps to a provider/model pair in config
+- **One gateway** — the frontend talks to a single API entry; services stay bounded and replaceable
+- **Nothing hidden** — OpenAI-compatible endpoints mean existing SDKs and tools keep working
 
-## Docker One-Command Experience
-- `docker-compose.yml` includes optional model env variables and provider defaults.
-- Optional override template: `docker-compose.models.example.yml`.
-- You can run without API keys for mock mode:
-  - `docker compose up --build`
-- You can switch provider without code changes by editing `.env` and `config/user.override.yaml`.
+<a id="features"></a>
+## Core capabilities
 
-## Repository Structure
-- `backend/`: microservices and shared backend modules
-- `frontend/`: web application
-- `docs/`: architecture, deployment, and user docs
-- `tests/`: unit, integration, load, and A/B test assets
-- `examples/`: quickstart and usage examples
+- **Microservice backend on FastAPI** — gateway, user, knowledge, writing, review, collaboration and model-hub services
+- **React + Vite frontend** — writing, review and knowledge-base workflows in one workspace
+- **Knowledge base pipeline** — import, chunk, retrieve, version; vectors live in Qdrant
+- **Model hub** — routing, caching and usage metering over OpenAI-compatible providers
+- **Collaboration-ready service layer** — real-time channel support behind the gateway
+- **One-command startup** — `npm run dev` prepares env files, installs frontend deps, brings up Docker services and checks gateway health
 
+<a id="architecture"></a>
+## Architecture
+
+The frontend calls the gateway; the gateway routes to business services. Services call the knowledge service and model hub when they need context or generation, and persist through PostgreSQL, Redis and Qdrant.
+
+![Architecture](docs/images/architecture.svg)
+
+Read the long-form description in [docs/architecture.en.md](docs/architecture.en.md) (Chinese: [docs/architecture.zh-CN.md](docs/architecture.zh-CN.md)).
+
+<a id="quickstart"></a>
+## Quick start
+
+Requirements: **Node.js**, **Docker**, and Python 3.9+ if you run the backend outside Docker.
+
+```bash
+git clone https://github.com/facadefish/rag-for-writing.git
+cd rag-for-writing
+npm run dev          # yarn dev / pnpm dev work too
+```
+
+What the script does:
+
+1. Creates `.env` from `.env.example` and `config/user.override.yaml` from its example if missing
+2. Generates local secrets on first run
+3. Installs missing frontend dependencies
+4. Starts Docker Compose services and the backend
+5. Waits for the gateway health check at `http://localhost:8000/health`
+
+Open the app at **http://localhost:5173**.
+
+Useful variants:
+
+```bash
+npm run dev:check     # preflight checks only
+npm run dev:prepare   # prepare env files without starting anything
+```
+
+A fuller checklist and troubleshooting notes live in [docs/quick-start.zh-CN.md](docs/quick-start.zh-CN.md).
+
+<a id="models"></a>
+## Model routing
+
+Copy the override template and fill in keys:
+
+```bash
+cp config/user.override.example.yaml config/user.override.yaml
+```
+
+Then set provider keys in `.env`:
+
+```
+OPENAI_API_KEY=...
+DEEPSEEK_API_KEY=...
+GLM_API_KEY=...
+KIMI_API_KEY=...
+CLAUDE_API_KEY=...
+```
+
+Map each task to a provider and model in `config/user.override.yaml`:
+
+```
+MODEL_PROVIDER_DEFAULT / MODEL_NAME_DEFAULT
+MODEL_PROVIDER_CONTINUATION / MODEL_NAME_CONTINUATION
+MODEL_PROVIDER_REWRITE / MODEL_NAME_REWRITE
+MODEL_PROVIDER_OUTLINE / MODEL_NAME_OUTLINE
+MODEL_PROVIDER_REVIEW / MODEL_NAME_REVIEW
+```
+
+Restart the services after changing the mapping. Missing keys only disable the providers that need them; local and OpenAI-compatible endpoints keep working.
+
+<a id="api"></a>
+## API surface
+
+The model hub exposes OpenAI-compatible endpoints under `/v1`:
+
+| Method | Path |
+|---|---|
+| POST | `/v1/chat/completions` |
+| POST | `/v1/responses` |
+| GET | `/v1/responses/{response_id}` |
+| POST | `/v1/responses/{response_id}/cancel` |
+| DELETE | `/v1/responses/{response_id}` |
+| GET | `/v1/responses/{response_id}/input_items` |
+| GET | `/v1/models` |
+| GET | `/v1/models/{model_id}` |
+
+The unified upstream client is [`backend/model_hub/services/openai_compatible_client.py`](backend/model_hub/services/openai_compatible_client.py); the compatibility spec is [docs/api/openai-compatibility-spec.zh-CN.md](docs/api/openai-compatibility-spec.zh-CN.md).
+
+<a id="structure"></a>
+## Project layout
+
+```
+backend/                FastAPI services
+  gateway/              unified entry and routing
+  user_service/         auth, users, permissions
+  knowledge_service/    ingest, chunk, retrieve, versioning
+  writing_service/      writing assistance and style flows
+  review_service/       rule-based and model-assisted review
+  collab_service/       real-time collaboration
+  model_hub/            routing, cache, metering, OpenAI-compatible client
+frontend/               React + TypeScript + Vite app
+config/                 user.override.yaml and examples
+docs/                   architecture, API spec, quick start, delivery notes
+scripts/dev.mjs         one-command startup
+docker-compose.yml      PostgreSQL, Redis, Qdrant, gateway, frontend
+```
+
+<a id="docs"></a>
 ## Documentation
-- 5-minute quick start (ZH): `docs/quick-start.zh-CN.md`
-- Project structure guide: `docs/delivery/project-structure.md`
-- Architecture (EN): `docs/architecture.en.md`
-- 架构说明 (ZH): `docs/architecture.zh-CN.md`
-- Routing Comparison & Migration: `docs/architecture/model-routing-comparison-and-migration.md`
-- Model Access Guide: `docs/model-adapter-guide.md`
-- Model Routing API: `docs/api/model-routing-api.md`
-- OpenAI Compatibility Spec (ZH): `docs/api/openai-compatibility-spec.zh-CN.md`
-- v1.0.0 Release Note (ZH): `docs/release/release-note-v1.0.0.zh-CN.md`
-- Contributing: `CONTRIBUTING.md`
-- Code of Conduct: `CODE_OF_CONDUCT.md`
-- Security Policy: `SECURITY.md`
-- Governance: `GOVERNANCE.md`
-- Release Plan: `docs/release/open-source-readiness-plan.md`
 
-## Development
-- Backend tests: `python -m pytest -q`
-- Frontend build: `cd frontend && npm run build`
-- Routing layer coverage gate:
-  - `python -m pytest tests/unit tests/integration --cov=backend.model_hub.routing --cov-report=term --cov-fail-under=80`
-- OpenAI compatibility tests:
-  - `python -m pytest tests/unit/test_openai_compatible_client.py -q`
-  - `python -m pytest tests/integration/test_openai_compat_endpoints.py -q`
-  - `python -m pytest tests/integration/test_model_generate_endpoint.py -q`
-- k6 benchmark:
-  - `k6 run tests/load/k6/model-routing-benchmark.js --summary-export=tests/load/k6/model-routing-summary.json`
+- [Architecture (EN)](docs/architecture.en.md) · [架构说明（中文）](docs/architecture.zh-CN.md)
+- [Quick start checklist](docs/quick-start.zh-CN.md)
+- [OpenAI compatibility spec](docs/api/openai-compatibility-spec.zh-CN.md)
+- [Model routing API](docs/api/model-routing-api.md)
+- [Model adapter guide](docs/model-adapter-guide.md)
+- [Configuration reference](docs/configuration.md)
+- [Deployment with Docker Compose](docs/deployment/docker-compose.md)
+- [User manual](docs/user/user-manual.md)
+- [Changelog](CHANGELOG.md)
 
+<a id="faq"></a>
+## FAQ
+
+**Q: Do I need API keys to start?**
+No. The stack starts without them; generation and review features need at least one configured provider.
+
+**Q: Which model providers work?**
+Any OpenAI-compatible endpoint. OpenAI, DeepSeek, GLM, Kimi and Claude are wired as examples in the override file.
+
+**Q: Do I need Docker?**
+For the bundled PostgreSQL, Redis and Qdrant, yes. You can point the app at external instances through the env files instead.
+
+**Q: Where does my data live?**
+PostgreSQL, Redis and Qdrant run locally under Docker Compose; model calls go only to the providers you configure.
+
+**Q: Is the API stable?**
+The `/v1` endpoints follow OpenAI's shape and are covered by the compatibility spec. See [CHANGELOG.md](CHANGELOG.md) for changes.
+
+<a id="license"></a>
 ## License
-This project is licensed under the MIT License. See `LICENSE`.
+
+[MIT](LICENSE) — see also [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
