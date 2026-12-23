@@ -9,6 +9,8 @@ from backend.knowledge_service.services.embedding import cosine_similarity, fake
 
 
 def semantic_search(kb_id: str, query: str, top_k: int) -> list[dict[str, str | float]]:
+    if top_k <= 0:
+        return []
     query_vector = fake_embedding(query)
     candidates = []
     for item in vector_repo.query(kb_id):
