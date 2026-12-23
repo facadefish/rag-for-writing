@@ -7,9 +7,9 @@
 from backend.review_service.models import ReviewIssue
 
 
-def run_enhancement_check(content: str) -> list[ReviewIssue]:
+def run_enhancement_check(content: str, min_length: int = 120) -> list[ReviewIssue]:
     issues: list[ReviewIssue] = []
-    if len(content) < 120:
+    if len(content) < min_length:
         issues.append(
             ReviewIssue(
                 layer="enhancement",
