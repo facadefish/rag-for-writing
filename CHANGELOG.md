@@ -8,6 +8,13 @@ The format follows Keep a Changelog and semantic versioning.
 ### Added
 - Pending
 
+### Fixed
+- `split_text` rejects `overlap >= chunk_size` and non-positive `chunk_size` instead of looping forever.
+- `cosine_similarity` computes a true cosine score, rejects mismatched vector dimensions, and `semantic_search` returns an empty list for non-positive `top_k`.
+- Config validator output masks every provider API key, not only the OpenAI key.
+- Review reports no longer duplicate enhancement-layer issues and honor the selected rule profile's `min_length`.
+- README Python requirement corrected to 3.10+ (PEP 604 unions and `zip(strict=...)`).
+
 ## [1.0.0] - 2026-03-25
 ### Added
 - OpenAI-compatible `/v1` model API endpoints, including chat completions, responses suite, and models.

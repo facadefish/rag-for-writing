@@ -13,4 +13,11 @@ def fake_embedding(text: str, dimensions: int = 16) -> list[float]:
 
 
 def cosine_similarity(a: list[float], b: list[float]) -> float:
-    return sum(x * y for x, y in zip(a, b, strict=False))
+    if len(a) != len(b):
+        raise ValueError("向量维度不一致")
+    norm_a = sum(x * x for x in a) ** 0.5
+    norm_b = sum(y * y for y in b) ** 0.5
+    if norm_a == 0.0 or norm_b == 0.0:
+        return 0.0
+    value = sum(x * y for x, y in zip(a, b, strict=True)) / (norm_a * norm_b)
+    return max(-1.0, min(1.0, value))

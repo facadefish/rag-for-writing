@@ -65,7 +65,7 @@ Read the long-form description in [docs/architecture.en.md](docs/architecture.en
 <a id="quickstart"></a>
 ## Quick start
 
-Requirements: **Node.js**, **Docker**, and Python 3.9+ if you run the backend outside Docker.
+Requirements: **Node.js**, **Docker**, and Python 3.10+ if you run the backend outside Docker.
 
 ```bash
 git clone https://github.com/facadefish/rag-for-writing.git

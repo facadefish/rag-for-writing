@@ -65,7 +65,7 @@ RagForWriting 反着来：
 <a id="quickstart"></a>
 ## 快速开始
 
-环境要求：**Node.js**、**Docker**；若后端不走 Docker，另需 Python 3.9+。
+环境要求：**Node.js**、**Docker**；若后端不走 Docker，另需 Python 3.10+。
 
 ```bash
 git clone https://github.com/facadefish/rag-for-writing.git
