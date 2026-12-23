@@ -5,6 +5,10 @@
 """
 
 def split_text(text: str, chunk_size: int = 500, overlap: int = 50) -> list[str]:
+    if chunk_size <= 0:
+        raise ValueError("chunk_size 必须大于 0")
+    if overlap < 0 or overlap >= chunk_size:
+        raise ValueError("overlap 必须满足 0 <= overlap < chunk_size")
     chunks: list[str] = []
     start = 0
     if not text:
