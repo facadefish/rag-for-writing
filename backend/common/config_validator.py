@@ -11,13 +11,28 @@ import sys
 
 from backend.common.config import ConfigValidationException, get_settings
 
-SENSITIVE_KEYS = {"postgres_password", "jwt_secret", "fernet_key", "openai_api_key"}
+SENSITIVE_KEYS = {
+    "postgres_password",
+    "jwt_secret",
+    "fernet_key",
+    "openai_api_key",
+    "deepseek_api_key",
+    "glm_api_key",
+    "kimi_api_key",
+    "claude_api_key",
+}
+SENSITIVE_KEY_SUFFIXES = ("_api_key", "_secret", "_key", "password")
+
+
+def _is_sensitive_key(key: str) -> bool:
+    lowered = key.lower()
+    return lowered in SENSITIVE_KEYS or lowered.endswith(SENSITIVE_KEY_SUFFIXES)
 
 
 def _mask_payload(payload: dict[str, object]) -> dict[str, object]:
     masked: dict[str, object] = {}
     for key, value in payload.items():
-        if key in SENSITIVE_KEYS and isinstance(value, str) and value:
+        if _is_sensitive_key(key) and isinstance(value, str) and value:
             if len(value) <= 8:
                 masked[key] = "****"
             else:
